@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/appointments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "doctorId": "{{doctorId}}",
+      "date": "{{bookDate}}",
+      "timeSlot": "10:00",
+      "visitType": "video",
+      "fee": 1
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{patientToken}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      const d = new Date(); d.setDate(d.getDate() + 1);
+      pm.collectionVariables.set('bookDate', d.toISOString().slice(0, 10));
+    language: text/javascript
+  - type: afterResponse
+    code: if (pm.response.code === 201) pm.collectionVariables.set('appointmentId', pm.response.json().data._id);
+    language: text/javascript
+order: 1000

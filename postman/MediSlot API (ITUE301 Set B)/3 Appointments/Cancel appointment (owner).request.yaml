@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/appointments/{{appointmentId}}/cancel"
+method: PATCH
+auth:
+  type: bearer
+  credentials:
+    token: "{{patientToken}}"
+order: 5000

@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/appointments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "doctorId": "{{doctorId}}",
+      "date": "2020-01-01",
+      "timeSlot": "10:00"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{patientToken}}"
+order: 5000

@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/doctors"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('X-Cache header present', () => pm.response.to.have.header('X-Cache'));
+      const d = pm.response.json().data.find(x => x.isAvailable);
+      if (d) pm.collectionVariables.set('doctorId', d._id);
+    language: text/javascript
+order: 1000
