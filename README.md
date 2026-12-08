@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MediSlot - Clinic Appointment Booking System
 
 ITUE301 Open-Book Practical Examination, Set B (CSPIT, CHARUSAT)
@@ -119,3 +120,6 @@ All three follow stateless service design: instances keep no request-critical st
 
 - Dates are stored at midnight UTC so two bookings for the same day compare equal.
 - Fee is computed only on the server: video = `Math.round(consultationFee * 0.8)`; any `fee` sent by the client is ignored.
+=======
+# itue301-exam-24dce079-A
+>>>>>>> b70413afdbc9c96d1c17bbfcdc851736621dc652
