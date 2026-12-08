@@ -1,0 +1,4 @@
+name: MediSlot
+values:
+  - key: baseUrl
+    value: ''
